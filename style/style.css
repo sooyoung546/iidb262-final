@@ -1,0 +1,12 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  word-break: keep-all; /* 단어 잘림을 허용하지 않음 */
+  margin: 0;
+  background-color: red;
+}
