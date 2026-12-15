@@ -99,9 +99,22 @@ body {
 .scroll-stage {
   --screen-count: 5;
   --intro-scroll-screens: 2.4;
+  --page-scroll-screens: 1;
   position: relative;
-  height: calc((var(--screen-count) + var(--intro-scroll-screens)) * 100vh);
-  height: calc((var(--screen-count) + var(--intro-scroll-screens)) * 100svh);
+  height: calc(
+    (
+        (var(--screen-count) - 1) * var(--page-scroll-screens) +
+          var(--intro-scroll-screens) + 1
+      ) *
+      100vh
+  );
+  height: calc(
+    (
+        (var(--screen-count) - 1) * var(--page-scroll-screens) +
+          var(--intro-scroll-screens) + 1
+      ) *
+      100svh
+  );
   overscroll-behavior: contain;
 }
 

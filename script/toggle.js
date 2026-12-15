@@ -6,6 +6,7 @@ const introScreen = track.querySelector(".lp-intro");
 const lpSleeve = introScreen?.querySelector(".lp-sleeve");
 const lpRecord = introScreen?.querySelector(".lp-record");
 const INTRO_SCROLL_SCREENS = 4;
+const PAGE_SCROLL_SCREENS = 1.6;
 const COVER_REVEAL_END = 0.2;
 const COVER_EXIT_END = 0.48;
 const prefersReducedMotion = window.matchMedia(
@@ -18,6 +19,7 @@ const canUseCustomCursor = window.matchMedia(
 
 stage.style.setProperty("--screen-count", screenCount);
 stage.style.setProperty("--intro-scroll-screens", INTRO_SCROLL_SCREENS);
+stage.style.setProperty("--page-scroll-screens", PAGE_SCROLL_SCREENS);
 
 let targetProgress = 0;
 let currentProgress = 0;
@@ -129,7 +131,8 @@ function updateScrollProgress() {
           screenCount - 1,
           Math.max(
             0,
-            (scrollOffset - introScrollDistance) / viewport.offsetHeight,
+            (scrollOffset - introScrollDistance) /
+              (viewport.offsetHeight * PAGE_SCROLL_SCREENS),
           ),
         )
       : 0;
