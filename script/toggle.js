@@ -6,7 +6,6 @@ const introScreen = track.querySelector(".lp-intro");
 const lpSleeve = introScreen?.querySelector(".lp-sleeve");
 const lpRecord = introScreen?.querySelector(".lp-record");
 const INTRO_SCROLL_SCREENS = 4;
-const PAGE_SCROLL_SCREENS = 1.6;
 const COVER_REVEAL_END = 0.2;
 const COVER_EXIT_END = 0.48;
 const prefersReducedMotion = window.matchMedia(
@@ -19,15 +18,14 @@ const canUseCustomCursor = window.matchMedia(
 
 stage.style.setProperty("--screen-count", screenCount);
 stage.style.setProperty("--intro-scroll-screens", INTRO_SCROLL_SCREENS);
-stage.style.setProperty("--page-scroll-screens", PAGE_SCROLL_SCREENS);
 
 let targetProgress = 0;
 let currentProgress = 0;
 let animationFrame = 0;
 let lastAnimationTime = null;
 let pageScrollInProgress = false;
+let pageScrollTarget = null;
 let wheelGestureLocked = false;
-let wheelIsIdle = true;
 let wheelIdleTimer = 0;
 let pageScrollEndTimer = 0;
 
@@ -136,8 +134,7 @@ function updateScrollProgress() {
           screenCount - 1,
           Math.max(
             0,
-            (scrollOffset - introScrollDistance) /
-              (viewport.offsetHeight * PAGE_SCROLL_SCREENS),
+            (scrollOffset - introScrollDistance) / viewport.offsetHeight,
           ),
         )
       : 0;
@@ -156,70 +153,70 @@ function updateScrollProgress() {
 
 function finishPageScroll() {
   pageScrollInProgress = false;
+  pageScrollTarget = null;
   window.clearTimeout(pageScrollEndTimer);
-  if (wheelIsIdle) {
-    wheelGestureLocked = false;
-  }
 }
 
 function markWheelActivity() {
-  wheelIsIdle = false;
+  wheelGestureLocked = true;
   window.clearTimeout(wheelIdleTimer);
   wheelIdleTimer = window.setTimeout(() => {
-    wheelIsIdle = true;
-    if (!pageScrollInProgress) {
-      wheelGestureLocked = false;
-    }
-  }, 350);
+    wheelGestureLocked = false;
+  }, 120);
 }
 
 function handleWheel(event) {
-  if (
-    event.ctrlKey ||
-    Math.abs(event.deltaY) <= Math.abs(event.deltaX)
-  ) {
+  if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
     return;
   }
 
   const stageRect = stage.getBoundingClientRect();
   const scrollOffset = -stageRect.top;
+  const introScrollDistance = viewport.offsetHeight * INTRO_SCROLL_SCREENS;
   const maxScrollOffset = stage.offsetHeight - viewport.offsetHeight;
-  if (scrollOffset < -1 || scrollOffset > maxScrollOffset + 1) {
+  if (
+    scrollOffset < introScrollDistance - 1 ||
+    scrollOffset > maxScrollOffset + 1
+  ) {
     return;
   }
 
-  if (pageScrollInProgress || wheelGestureLocked) {
+  if (wheelGestureLocked) {
     event.preventDefault();
     markWheelActivity();
     return;
   }
 
-  const introScrollDistance = viewport.offsetHeight * INTRO_SCROLL_SCREENS;
-  const pageScrollDistance = viewport.offsetHeight * PAGE_SCROLL_SCREENS;
-  const pageStops = [0];
+  const pageStops = [];
   for (let page = 1; page < screenCount; page += 1) {
-    pageStops.push(introScrollDistance + page * pageScrollDistance);
+    pageStops.push(introScrollDistance + page * viewport.offsetHeight);
   }
 
+  const currentStop =
+    pageScrollInProgress && pageScrollTarget !== null
+      ? pageScrollTarget
+      : scrollOffset;
   let nextStop;
   if (event.deltaY > 0) {
-    nextStop = pageStops.find((stop) => stop > scrollOffset + 1);
+    nextStop = pageStops.find((stop) => stop > currentStop + 1);
   } else {
     for (let index = pageStops.length - 1; index >= 0; index -= 1) {
-      if (pageStops[index] < scrollOffset - 1) {
+      if (pageStops[index] < currentStop - 1) {
         nextStop = pageStops[index];
         break;
       }
     }
   }
   if (nextStop === undefined) {
+    finishPageScroll();
     return;
   }
 
   event.preventDefault();
-  wheelGestureLocked = true;
-  pageScrollInProgress = true;
   markWheelActivity();
+  pageScrollInProgress = true;
+  pageScrollTarget = nextStop;
+  window.clearTimeout(pageScrollEndTimer);
   const stageStart = window.scrollY + stageRect.top;
   window.scrollTo({
     top: stageStart + nextStop,
