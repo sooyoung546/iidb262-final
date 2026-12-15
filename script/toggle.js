@@ -357,7 +357,7 @@ function initializeJungleParticles(graphic) {
     lastFrameTime = timestamp;
     const time = timestamp / 1000;
     const driftDistance = Math.min(width, height) * 0.008;
-    const scatterDecay = Math.exp(-elapsed / 1.4);
+    const scatterDecay = Math.exp(-elapsed / 1.1);
     context.clearRect(0, 0, width, height);
 
     for (const [color, particles] of groups) {
@@ -436,7 +436,7 @@ function initializeJungleParticles(graphic) {
     lastPointerX = pointerX;
     lastPointerY = pointerY;
     const speed = Math.min(Math.hypot(movementX, movementY), 32);
-    const radius = Math.max(70, Math.min(140, width * 0.18));
+    const radius = Math.max(44, Math.min(96, width * 0.12));
 
     for (const particles of groups.values()) {
       for (const particle of particles) {
@@ -448,8 +448,8 @@ function initializeJungleParticles(graphic) {
         }
 
         const influence = 1 - distance / radius;
-        const impulse = influence * (8 + speed * 0.65);
-        const swirl = influence * speed * 0.08;
+        const impulse = influence * (16 + speed * 0.9);
+        const swirl = influence * speed * 0.12;
         particle.scatterX +=
           (dx / distance) * impulse -
           (dy / distance) * swirl +
