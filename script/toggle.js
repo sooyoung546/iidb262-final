@@ -2,25 +2,29 @@ const stage = document.getElementById("scroll-stage");
 const viewport = document.getElementById("scroll-viewport");
 const track = document.getElementById("screen-track");
 const screenCount = track.querySelectorAll(".screen").length;
-const introScreen = track.querySelector(".lp-intro");
+const introScreen = document.querySelector(".lp-intro");
 const lpSleeve = introScreen?.querySelector(".lp-sleeve");
 const lpRecord = introScreen?.querySelector(".lp-record");
 const INTRO_SCROLL_SCREENS = 4;
+const INTRO_TRANSITION_SCREENS = 1;
 const COVER_REVEAL_END = 0.2;
 const COVER_EXIT_END = 0.48;
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
 const dotCursor = document.getElementById("dot-cursor");
+const finalGraphic = document.getElementById("final-jungle-graphic");
 const canUseCustomCursor = window.matchMedia(
   "(hover: hover) and (pointer: fine)",
 );
 
 stage.style.setProperty("--screen-count", screenCount);
 stage.style.setProperty("--intro-scroll-screens", INTRO_SCROLL_SCREENS);
+stage.style.setProperty("--intro-transition-screens", INTRO_TRANSITION_SCREENS);
 
 let targetProgress = 0;
 let currentProgress = 0;
+let finalGraphicRevealProgress = 0;
 let animationFrame = 0;
 let lastAnimationTime = null;
 let pageScrollInProgress = false;
@@ -44,7 +48,11 @@ function easeInOut(value) {
   return value * value * (3 - 2 * value);
 }
 
-function updateIntroAnimation(progress) {
+function updateFinalGraphicReveal(progress) {
+  finalGraphicRevealProgress = clamp01(progress - (screenCount - 2));
+}
+
+function updateIntroAnimation(progress, transitionProgress) {
   if (!introScreen || !lpSleeve || !lpRecord) {
     return;
   }
@@ -88,6 +96,7 @@ function updateIntroAnimation(progress) {
     "--record-rotation",
     `${expansion * (reducedMotion ? 0 : 360)}deg`,
   );
+  introScreen.style.opacity = `${1 - transitionProgress}`;
 }
 
 function animateTrack(timestamp) {
@@ -102,6 +111,7 @@ function animateTrack(timestamp) {
   if (Math.abs(targetProgress - currentProgress) < 0.001) {
     currentProgress = targetProgress;
   }
+  updateFinalGraphicReveal(currentProgress);
   const isSettled = currentProgress === targetProgress;
   const direction = Math.sign(targetProgress - previousProgress);
   const warp = isSettled
@@ -124,23 +134,28 @@ function animateTrack(timestamp) {
 function updateScrollProgress() {
   const scrollOffset = Math.max(0, -stage.getBoundingClientRect().top);
   const introScrollDistance = viewport.offsetHeight * INTRO_SCROLL_SCREENS;
+  const introTransitionDistance =
+    viewport.offsetHeight * INTRO_TRANSITION_SCREENS;
   const introProgress =
     introScrollDistance > 0 ? clamp01(scrollOffset / introScrollDistance) : 0;
-  updateIntroAnimation(introProgress);
+  const transitionProgress =
+    introTransitionDistance > 0
+      ? clamp01((scrollOffset - introScrollDistance) / introTransitionDistance)
+      : 0;
+  updateIntroAnimation(introProgress, transitionProgress);
+  const pageScrollStart = introScrollDistance + introTransitionDistance;
 
   targetProgress =
     viewport.offsetHeight > 0
       ? Math.min(
           screenCount - 1,
-          Math.max(
-            0,
-            (scrollOffset - introScrollDistance) / viewport.offsetHeight,
-          ),
+          Math.max(0, (scrollOffset - pageScrollStart) / viewport.offsetHeight),
         )
       : 0;
 
   if (prefersReducedMotion.matches) {
     currentProgress = targetProgress;
+    updateFinalGraphicReveal(currentProgress);
     paintTrack();
     lastAnimationTime = null;
     return;
@@ -173,6 +188,8 @@ function handleWheel(event) {
   const stageRect = stage.getBoundingClientRect();
   const scrollOffset = -stageRect.top;
   const introScrollDistance = viewport.offsetHeight * INTRO_SCROLL_SCREENS;
+  const pageScrollStart =
+    introScrollDistance + viewport.offsetHeight * INTRO_TRANSITION_SCREENS;
   const maxScrollOffset = stage.offsetHeight - viewport.offsetHeight;
   if (
     scrollOffset < introScrollDistance - 1 ||
@@ -188,8 +205,8 @@ function handleWheel(event) {
   }
 
   const pageStops = [];
-  for (let page = 1; page < screenCount; page += 1) {
-    pageStops.push(introScrollDistance + page * viewport.offsetHeight);
+  for (let page = 0; page < screenCount; page += 1) {
+    pageStops.push(pageScrollStart + page * viewport.offsetHeight);
   }
 
   const currentStop =
@@ -238,6 +255,239 @@ window.addEventListener("resize", updateScrollProgress, { passive: true });
 window.addEventListener("wheel", handleWheel, { passive: false });
 prefersReducedMotion.addEventListener("change", updateScrollProgress);
 updateScrollProgress();
+
+function initializeJungleParticles(graphic) {
+  if (!graphic?.naturalWidth || prefersReducedMotion.matches) {
+    return;
+  }
+
+  const graphicWrap = graphic.closest(".jungle-particle-wrap");
+  if (!graphicWrap || graphicWrap.querySelector(".jungle-particle-canvas")) {
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "jungle-particle-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  graphicWrap.append(canvas);
+
+  const context = canvas.getContext("2d");
+  if (!context) {
+    canvas.remove();
+    return;
+  }
+
+  const sampleCanvas = document.createElement("canvas");
+  const sampleWidth = Math.min(560, graphic.naturalWidth);
+  const sampleHeight = Math.round(
+    sampleWidth * (graphic.naturalHeight / graphic.naturalWidth),
+  );
+  sampleCanvas.width = sampleWidth;
+  sampleCanvas.height = sampleHeight;
+  const sampleContext = sampleCanvas.getContext("2d", {
+    willReadFrequently: true,
+  });
+  if (!sampleContext) {
+    canvas.remove();
+    return;
+  }
+
+  sampleContext.drawImage(graphic, 0, 0, sampleWidth, sampleHeight);
+  const pixels = sampleContext.getImageData(
+    0,
+    0,
+    sampleWidth,
+    sampleHeight,
+  ).data;
+  const groups = new Map();
+  const sampleSpacing = 4;
+
+  for (let y = 0; y < sampleHeight; y += sampleSpacing) {
+    for (let x = 0; x < sampleWidth; x += sampleSpacing) {
+      const pixelIndex = (y * sampleWidth + x) * 4;
+      const alpha = Math.round((pixels[pixelIndex + 3] / 255) * 4) / 4;
+      if (alpha < 0.25) {
+        continue;
+      }
+
+      const red = Math.min(255, Math.round(pixels[pixelIndex] / 32) * 32);
+      const green = Math.min(255, Math.round(pixels[pixelIndex + 1] / 32) * 32);
+      const blue = Math.min(255, Math.round(pixels[pixelIndex + 2] / 32) * 32);
+      const color = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+      let particles = groups.get(color);
+      if (!particles) {
+        particles = [];
+        groups.set(color, particles);
+      }
+      particles.push({
+        u: Math.min(1, (x + Math.random() * sampleSpacing) / sampleWidth),
+        v: Math.min(1, (y + Math.random() * sampleSpacing) / sampleHeight),
+        x: 0,
+        y: 0,
+        scatterX: 0,
+        scatterY: 0,
+        revealDelay: Math.random() * 0.4,
+        originOffsetX: (Math.random() - 0.5) * 12,
+        originOffsetY: (Math.random() - 0.5) * 12,
+        phase: Math.random() * Math.PI * 2,
+        drift: 0.35 + Math.random() * 0.65,
+        radius: 0.8 + Math.random() * 0.9,
+      });
+    }
+  }
+
+  let width = 0;
+  let height = 0;
+  let particleFrame = 0;
+  let lastFrameTime = null;
+  let isVisible = false;
+  let lastPointerX = null;
+  let lastPointerY = null;
+
+  function drawParticles(timestamp) {
+    particleFrame = 0;
+    if (!width || !height) {
+      return;
+    }
+
+    const elapsed =
+      lastFrameTime === null
+        ? 0
+        : Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = timestamp;
+    const time = timestamp / 1000;
+    const driftDistance = Math.min(width, height) * 0.008;
+    const scatterDecay = Math.exp(-elapsed / 1.4);
+    context.clearRect(0, 0, width, height);
+
+    for (const [color, particles] of groups) {
+      context.beginPath();
+      for (const particle of particles) {
+        const reveal = clamp01(
+          (finalGraphicRevealProgress - particle.revealDelay) /
+            (1 - particle.revealDelay),
+        );
+        const easedReveal = reveal * (2 - reveal);
+        const originX = width / 2 + particle.originOffsetX;
+        const originY = height / 2 + particle.originOffsetY;
+        const homeX = originX + (particle.u * width - originX) * easedReveal;
+        const homeY = originY + (particle.v * height - originY) * easedReveal;
+        particle.scatterX *= scatterDecay;
+        particle.scatterY *= scatterDecay;
+        const drift = driftDistance * particle.drift;
+        particle.x =
+          homeX +
+          Math.sin(time * 0.72 + particle.phase) * drift +
+          particle.scatterX;
+        particle.y =
+          homeY +
+          Math.cos(time * 0.58 + particle.phase * 1.31) * drift +
+          particle.scatterY;
+
+        context.moveTo(particle.x + particle.radius, particle.y);
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      }
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    if (isVisible) {
+      particleFrame = window.requestAnimationFrame(drawParticles);
+    }
+  }
+
+  function resizeCanvas() {
+    const bounds = graphicWrap.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      return;
+    }
+
+    if (particleFrame) {
+      window.cancelAnimationFrame(particleFrame);
+      particleFrame = 0;
+    }
+
+    width = bounds.width;
+    height = bounds.height;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    lastFrameTime = null;
+
+    for (const particles of groups.values()) {
+      for (const particle of particles) {
+        particle.x = particle.u * width;
+        particle.y = particle.v * height;
+        particle.scatterX = 0;
+        particle.scatterY = 0;
+      }
+    }
+    graphicWrap.classList.add("has-particles");
+    drawParticles(performance.now());
+  }
+
+  graphicWrap.addEventListener("pointermove", (event) => {
+    const bounds = canvas.getBoundingClientRect();
+    const pointerX = event.clientX - bounds.left;
+    const pointerY = event.clientY - bounds.top;
+    const movementX = lastPointerX === null ? 0 : pointerX - lastPointerX;
+    const movementY = lastPointerY === null ? 0 : pointerY - lastPointerY;
+    lastPointerX = pointerX;
+    lastPointerY = pointerY;
+    const speed = Math.min(Math.hypot(movementX, movementY), 32);
+    const radius = Math.max(70, Math.min(140, width * 0.18));
+
+    for (const particles of groups.values()) {
+      for (const particle of particles) {
+        const dx = particle.x - pointerX;
+        const dy = particle.y - pointerY;
+        const distance = Math.hypot(dx, dy);
+        if (distance === 0 || distance >= radius) {
+          continue;
+        }
+
+        const influence = 1 - distance / radius;
+        const impulse = influence * (8 + speed * 0.65);
+        const swirl = influence * speed * 0.08;
+        particle.scatterX +=
+          (dx / distance) * impulse -
+          (dy / distance) * swirl +
+          movementX * 0.08 * influence;
+        particle.scatterY +=
+          (dy / distance) * impulse +
+          (dx / distance) * swirl +
+          movementY * 0.08 * influence;
+      }
+    }
+  });
+  graphicWrap.addEventListener("pointerleave", () => {
+    lastPointerX = null;
+    lastPointerY = null;
+  });
+
+  new ResizeObserver(resizeCanvas).observe(graphicWrap);
+  new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible && !particleFrame) {
+      lastFrameTime = null;
+      particleFrame = window.requestAnimationFrame(drawParticles);
+    } else if (!isVisible && particleFrame) {
+      window.cancelAnimationFrame(particleFrame);
+      particleFrame = 0;
+      lastFrameTime = null;
+    }
+  }).observe(graphicWrap);
+}
+
+if (finalGraphic && !prefersReducedMotion.matches) {
+  const startParticles = () => initializeJungleParticles(finalGraphic);
+  if (finalGraphic.complete) {
+    startParticles();
+  } else {
+    finalGraphic.addEventListener("load", startParticles, { once: true });
+  }
+}
 
 if (dotCursor && canUseCustomCursor.matches) {
   const wobbleSelector = [

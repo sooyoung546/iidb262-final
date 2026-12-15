@@ -11,7 +11,8 @@
   --ink-beige: #d59f72;
   --ink-light: #e6c197;
   --video-beige: #d89c73;
-  --texture: url("./background-texture.png");
+  --texture: url("../background.svg");
+  --background-scale: 115%;
 }
 
 html {
@@ -99,9 +100,22 @@ body {
 .scroll-stage {
   --screen-count: 5;
   --intro-scroll-screens: 2.4;
+  --intro-transition-screens: 1;
   position: relative;
-  height: calc((var(--screen-count) + var(--intro-scroll-screens)) * 100vh);
-  height: calc((var(--screen-count) + var(--intro-scroll-screens)) * 100svh);
+  height: calc(
+    (
+        var(--screen-count) + var(--intro-scroll-screens) +
+          var(--intro-transition-screens)
+      ) *
+      100vh
+  );
+  height: calc(
+    (
+        var(--screen-count) + var(--intro-scroll-screens) +
+          var(--intro-transition-screens)
+      ) *
+      100svh
+  );
   overscroll-behavior: contain;
 }
 
@@ -112,7 +126,10 @@ body {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: var(--bg-brown);
+  background-color: var(--bg-brown);
+  background-image: var(--texture);
+  background-position: center;
+  background-size: var(--background-scale) var(--background-scale);
 }
 
 .screen-track {
@@ -149,7 +166,7 @@ body {
   inset: -8% -5%;
   background-image: var(--texture);
   background-position: center;
-  background-size: 100% 100%;
+  background-size: var(--background-scale) var(--background-scale);
   content: "";
   pointer-events: none;
 }
@@ -163,6 +180,14 @@ body {
   --record-opacity: 0;
   --record-scale: 1;
   --record-rotation: 0deg;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex: none;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 .lp-record {
@@ -285,12 +310,82 @@ body {
 }
 
 .main-graphic {
+  display: block;
   position: relative;
   z-index: 1;
   width: 100%;
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.jungle-particle-wrap.has-particles .jungle-particle-source {
+  visibility: hidden;
+}
+
+.jungle-particle-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.final-jungle-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(112vw, calc(128svh - 4rem), 1650px);
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.final-jungle-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  color: var(--ink-light);
+  text-decoration: none;
+}
+
+.final-jungle-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+}
+
+.final-jungle-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.final-jungle-graphic {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.final-jungle-cta {
+  font-size: clamp(11px, 0.9vw, 16px);
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.final-jungle-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding-top: clamp(2px, 0.35vw, 5px);
+  color: var(--ink-light);
+}
+
+.final-jungle-arrow {
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1;
 }
 
 .poster-footer {
@@ -465,6 +560,10 @@ body {
 }
 
 @media (max-width: 62.5rem) {
+  :root {
+    --background-scale: 260%;
+  }
+
   .lp-intro {
     --lp-sleeve-size: min(84vw, 76.2svh, 650px);
     --lp-record-size: min(69vw, 62.5svh, 533px);
@@ -610,6 +709,14 @@ body {
 }
 
 @media (max-width: 25rem) {
+  :root {
+    --background-scale: 300%;
+  }
+
+  .screen-border {
+    border-width: 7px;
+  }
+
   .lp-intro {
     --lp-sleeve-size: min(86vw, 76.2svh, 650px);
     --lp-record-size: min(70.5vw, 62.5svh, 533px);
