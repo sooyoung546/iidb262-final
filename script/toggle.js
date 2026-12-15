@@ -25,6 +25,11 @@ let targetProgress = 0;
 let currentProgress = 0;
 let animationFrame = 0;
 let lastAnimationTime = null;
+let pageScrollInProgress = false;
+let wheelGestureLocked = false;
+let wheelIsIdle = true;
+let wheelIdleTimer = 0;
+let pageScrollEndTimer = 0;
 
 function paintTrack(warp = 0, direction = 0) {
   const skew = -direction * warp * 3;
@@ -149,8 +154,91 @@ function updateScrollProgress() {
   }
 }
 
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
+function finishPageScroll() {
+  pageScrollInProgress = false;
+  window.clearTimeout(pageScrollEndTimer);
+  if (wheelIsIdle) {
+    wheelGestureLocked = false;
+  }
+}
+
+function markWheelActivity() {
+  wheelIsIdle = false;
+  window.clearTimeout(wheelIdleTimer);
+  wheelIdleTimer = window.setTimeout(() => {
+    wheelIsIdle = true;
+    if (!pageScrollInProgress) {
+      wheelGestureLocked = false;
+    }
+  }, 350);
+}
+
+function handleWheel(event) {
+  if (
+    event.ctrlKey ||
+    Math.abs(event.deltaY) <= Math.abs(event.deltaX)
+  ) {
+    return;
+  }
+
+  const stageRect = stage.getBoundingClientRect();
+  const scrollOffset = -stageRect.top;
+  const maxScrollOffset = stage.offsetHeight - viewport.offsetHeight;
+  if (scrollOffset < -1 || scrollOffset > maxScrollOffset + 1) {
+    return;
+  }
+
+  if (pageScrollInProgress || wheelGestureLocked) {
+    event.preventDefault();
+    markWheelActivity();
+    return;
+  }
+
+  const introScrollDistance = viewport.offsetHeight * INTRO_SCROLL_SCREENS;
+  const pageScrollDistance = viewport.offsetHeight * PAGE_SCROLL_SCREENS;
+  const pageStops = [0];
+  for (let page = 1; page < screenCount; page += 1) {
+    pageStops.push(introScrollDistance + page * pageScrollDistance);
+  }
+
+  let nextStop;
+  if (event.deltaY > 0) {
+    nextStop = pageStops.find((stop) => stop > scrollOffset + 1);
+  } else {
+    for (let index = pageStops.length - 1; index >= 0; index -= 1) {
+      if (pageStops[index] < scrollOffset - 1) {
+        nextStop = pageStops[index];
+        break;
+      }
+    }
+  }
+  if (nextStop === undefined) {
+    return;
+  }
+
+  event.preventDefault();
+  wheelGestureLocked = true;
+  pageScrollInProgress = true;
+  markWheelActivity();
+  const stageStart = window.scrollY + stageRect.top;
+  window.scrollTo({
+    top: stageStart + nextStop,
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+  });
+  pageScrollEndTimer = window.setTimeout(finishPageScroll, 2000);
+}
+
+function handleWindowScroll() {
+  updateScrollProgress();
+  if (pageScrollInProgress) {
+    window.clearTimeout(pageScrollEndTimer);
+    pageScrollEndTimer = window.setTimeout(finishPageScroll, 180);
+  }
+}
+
+window.addEventListener("scroll", handleWindowScroll, { passive: true });
 window.addEventListener("resize", updateScrollProgress, { passive: true });
+window.addEventListener("wheel", handleWheel, { passive: false });
 prefersReducedMotion.addEventListener("change", updateScrollProgress);
 updateScrollProgress();
 

@@ -99,7 +99,7 @@ body {
 .scroll-stage {
   --screen-count: 5;
   --intro-scroll-screens: 2.4;
-  --page-scroll-screens: 1;
+  --page-scroll-screens: 1.6;
   position: relative;
   height: calc(
     (
