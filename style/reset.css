@@ -3,68 +3,32 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Prevent font size inflation */
 html {
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Remove default margin in favour of better control in authored CSS */
-body,
-h1,
-h2,
-h3,
-h4,
-p,
-figure,
-blockquote,
-dl,
-dd {
-  margin-block: 0; /* 디폴트 값의 마진을 모두 없앰 */
-}
-
-/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
 ul[role="list"],
 ol[role="list"] {
   list-style: none;
 }
 
-/* Set core body defaults */
 body {
   min-height: 100vh;
-  line-height: 1.5; /* 베이스 라인부터 베이스 라인까지의 값 - 한글은 1.6정도 */
+  line-height: 1.4;
+  overflow-x: hidden;
 }
 
-/* Set shorter line heights on headings and interactive elements */
-h1,
-h2,
-h3,
-h4,
-button,
-input,
-label {
-  line-height: 1.1; /* 한글은 1.2정도 */
-}
-
-/* Balance text wrapping on headings */
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance; /* 제목이기 때문에 균형감 있게 하기 위해 사용 - 필요에 따라서 변경 가능 */
-}
-
-/* A elements that don't have a class get default styles */
-a:not([class]) {
-  text-decoration-skip-ink: auto;
-  color: currentColor;
-}
-
-/* Make images easier to work with */
 img,
+svg,
+canvas,
 picture,
 iframe,
 video,
@@ -74,13 +38,14 @@ svg {
   display: block;
 }
 
-/* Inherit fonts for inputs and buttons */
 input,
 button,
 textarea,
 select {
   font-family: inherit;
   font-size: inherit;
+  color: inherit;
+  font: inherit;
 }
 
 /* Make sure textareas without a rows attribute are not tiny */

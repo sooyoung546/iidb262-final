@@ -3,11 +3,534 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2a1207" />
+
     <title>[IIDB262] 황수영 202420389</title>
     <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
+    <script src="./script/toggle.js" defer></script>
   </head>
+
   <body>
-    <h1>여기에 포스터 내용이 들어갑니다.</h1>
+    <main class="scroll-stage" id="scroll-stage">
+      <div class="scroll-viewport" id="scroll-viewport">
+        <div class="screen-track" id="screen-track">
+          <section class="lp-intro screen" aria-label="Jungle LP cover intro">
+            <div class="lp-record" aria-hidden="true">
+              <img src="./vinyl.svg" alt="" draggable="false" />
+            </div>
+            <img
+              class="lp-sleeve"
+              src="./cover.svg"
+              alt="Jungle LP cover"
+              draggable="false"
+            />
+          </section>
+
+          <section
+            class="poster screen"
+            id="top"
+            aria-label="Jungle Sunshine World Tour"
+          >
+            <section class="tour-column" aria-label="World Tour Dates">
+              <div class="tour-group">
+                <ul class="tour-list" id="tour-list-part-1">
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 09</span
+                    ><span class="tour-city">MINNEAPOLIS, MN</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">THE ARMORY</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 10</span
+                    ><span class="tour-city">CHICAGO, IL</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">UNITED CENTER</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 12</span
+                    ><span class="tour-city">TORONTO, ON</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">SCOTIABANK ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 13</span
+                    ><span class="tour-city">MONTREAL, QC</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">PLACE BELL</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 15</span
+                    ><span class="tour-city">BOSTON, MA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">AGGANIS ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 17</span
+                    ><span class="tour-city">WASHINGTON, DC</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">THE ANTHEM</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 19</span
+                    ><span class="tour-city">NEW YORK, NY</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">BARCLAYS CENTER</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 21</span
+                    ><span class="tour-city">NASHVILLE, TN</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">THE PINNACLE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 23</span
+                    ><span class="tour-city">HOUSTON, TX</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">713 MUSIC HALL</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 24</span
+                    ><span class="tour-city">AUSTIN, TX</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MOODY CENTER</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 25</span
+                    ><span class="tour-city">DALLAS, TX</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">TEXAS TRUST CU THEATRE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">SEP 27</span
+                    ><span class="tour-city">DENVER, CO</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">RED ROCKS AMPHITHEATRE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 01</span
+                    ><span class="tour-city">PORTLAND, OR</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">VETERANS MEMORIAL COLISEUM</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 02</span
+                    ><span class="tour-city">VANCOUVER, BC</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">PACIFIC COLISEUM</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 03</span
+                    ><span class="tour-city">SEATTLE, WA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">CLIMATE PLEDGE ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 06</span
+                    ><span class="tour-city">SAN FRANCISCO, CA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">GREEK THEATRE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 09</span
+                    ><span class="tour-city">SANTA BARBARA, CA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">SANTA BARBARA BOWL</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 10</span
+                    ><span class="tour-city">LOS ANGELES, CA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">CRYPTO.COM ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 24</span
+                    ><span class="tour-city">LISBON, PORTUGAL</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MEO ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 26</span
+                    ><span class="tour-city">MADRID, SPAIN</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MOVISTAR ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 28</span
+                    ><span class="tour-city">BARCELONA, SPAIN</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">PALAU SANT JORDI</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 30</span
+                    ><span class="tour-city">PARIS, FRANCE</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ACCOR ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">OCT 31</span
+                    ><span class="tour-city">BRUSSELS, BELGIUM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">FOREST NATIONAL</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 03</span
+                    ><span class="tour-city">AMSTERDAM, NETHERLANDS</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ZIGGO DOME</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 05</span
+                    ><span class="tour-city">HAMBURG, GERMANY</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">BARCLAYS ARENA</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="tour-group">
+                <ul class="tour-list" id="tour-list-part-2">
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 06</span
+                    ><span class="tour-city">COPENHAGEN, DENMARK</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ROYAL ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 08</span
+                    ><span class="tour-city">BERLIN, GERMANY</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">UBER ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 10</span
+                    ><span class="tour-city">ŁÓDŹ, POLAND</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ATLAS ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 12</span
+                    ><span class="tour-city">MUNICH, GERMANY</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">OLYMPIAHALLE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 13</span
+                    ><span class="tour-city">VIENNA, AUSTRIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">WIENER STADTHALLE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 15</span
+                    ><span class="tour-city">MILAN, ITALY</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">UNIPOL FORUM</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 18</span
+                    ><span class="tour-city">DUBLIN, IRELAND</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">3ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 21</span
+                    ><span class="tour-city">LEEDS, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">FIRST DIRECT BANK ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 22</span
+                    ><span class="tour-city">CARDIFF, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">UTILITA ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 24</span
+                    ><span class="tour-city">LONDON, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">THE O2</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 25</span
+                    ><span class="tour-city">LONDON, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">THE O2</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 27</span
+                    ><span class="tour-city">MANCHESTER, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">CO-OP LIVE</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">NOV 28</span
+                    ><span class="tour-city">GLASGOW, UNITED KINGDOM</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">OVO HYDRO</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 02</span
+                    ><span class="tour-city">BRISBANE, AUSTRALIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue"
+                      >BRISBANE ENTERTAINMENT CENTRE</span
+                    >
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 04</span
+                    ><span class="tour-city">SYDNEY, AUSTRALIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">QUDOS BANK ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 06</span
+                    ><span class="tour-city">MELBOURNE, AUSTRALIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ROD LAVER ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 10</span
+                    ><span class="tour-city">PERTH, AUSTRALIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">RAC ARENA</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 17</span
+                    ><span class="tour-city">GUADALAJARA, MEXICO</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">AUDITORIO TELMEX</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 19</span
+                    ><span class="tour-city">MEXICO CITY, MEXICO</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">PALACIO DE LOS DEPORTES</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 22</span
+                    ><span class="tour-city">MONTERREY, MEXICO</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">AUDITORIO BANAMEX</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 24</span
+                    ><span class="tour-city">LIMA, PERU</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">COSTA 21</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 27</span
+                    ><span class="tour-city">BOGOTÁ, COLOMBIA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MOVISTAR ARENA BOGOTÁ</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">MAR 30</span
+                    ><span class="tour-city">SÃO PAULO, BRAZIL</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">ESPAÇO UNIMED</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">APR 01</span
+                    ><span class="tour-city">BUENOS AIRES, ARGENTINA</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MOVISTAR ARENA BUENOS AIRES</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-date">APR 03</span
+                    ><span class="tour-city">SANTIAGO, CHILE</span>
+                    <span class="tour-dots" aria-hidden="true"></span
+                    ><span class="tour-venue">MOVISTAR ARENA SANTIAGO</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section
+              class="visual-column"
+              aria-label="Sunshine World Tour Visual"
+            >
+              <div class="title-stack">
+                <img
+                  src="./sunshine.svg"
+                  alt="SUNSHINE"
+                  class="title-sunshine"
+                />
+                <img
+                  src="./worldtour.svg"
+                  alt="(WORLDTOUR)"
+                  class="title-worldtour"
+                />
+              </div>
+
+              <div
+                class="main-graphic-wrap"
+                role="img"
+                aria-label="JUNGLE wordmark"
+              >
+                <img
+                  src="./jungle.svg"
+                  alt=""
+                  class="main-graphic"
+                  id="main-graphic"
+                  draggable="false"
+                />
+              </div>
+            </section>
+
+            <footer class="poster-footer" aria-label="Tour years and logo">
+              <img src="./26.svg" alt="2026" class="num-26" />
+              <img src="./logo.svg" alt="JL Monogram" class="jl-logo" />
+              <img src="./27.svg" alt="2027" class="num-27" />
+            </footer>
+          </section>
+
+          <section
+            class="next-screen screen"
+            id="next"
+            aria-label="Heavy On My Soul"
+          >
+            <div class="screen-border" aria-hidden="true"></div>
+
+            <nav class="screen-nav" aria-label="Tour navigation">
+              <span>JUNGLE</span>
+              <span>SUNSHINE</span>
+              <span>WORLD</span>
+              <span>TOUR</span>
+            </nav>
+
+            <div class="media-group">
+              <button
+                class="media-placeholder"
+                type="button"
+                data-video-id="5f3sMmdG2sg"
+                aria-label="Play Jungle - Sunshine"
+              >
+                <img
+                  class="youtube-thumbnail"
+                  src="https://i.ytimg.com/vi/5f3sMmdG2sg/maxresdefault.jpg"
+                  alt="Jungle - Sunshine official video thumbnail"
+                  loading="lazy"
+                />
+                <svg
+                  class="youtube-play"
+                  viewBox="0 0 32 36"
+                  aria-hidden="true"
+                >
+                  <path d="M5 4.5L27 18L5 31.5V4.5Z" />
+                </svg>
+              </button>
+              <p class="media-caption">Jungle - Sunshine</p>
+            </div>
+
+            <footer
+              class="poster-footer next-footer"
+              aria-label="Tour years and logo"
+            >
+              <img src="./26.svg" alt="2026" class="num-26" />
+              <img src="./logo.svg" alt="JL Monogram" class="jl-logo" />
+              <img src="./27.svg" alt="2027" class="num-27" />
+            </footer>
+          </section>
+
+          <section
+            class="next-screen screen"
+            id="third"
+            aria-label="Jungle - Come Back To Me"
+          >
+            <div class="screen-border" aria-hidden="true"></div>
+
+            <nav class="screen-nav" aria-label="Tour navigation">
+              <span>JUNGLE</span>
+              <span>SUNSHINE</span>
+              <span>WORLD</span>
+              <span>TOUR</span>
+            </nav>
+
+            <div class="media-group">
+              <button
+                class="media-placeholder"
+                type="button"
+                data-video-id="Ob5XQ7oZxxg"
+                aria-label="Play Jungle - Come Back To Me"
+              >
+                <img
+                  class="youtube-thumbnail"
+                  src="https://i.ytimg.com/vi/Ob5XQ7oZxxg/maxresdefault.jpg"
+                  alt="Jungle - Come Back To Me official video thumbnail"
+                  loading="lazy"
+                />
+                <svg
+                  class="youtube-play"
+                  viewBox="0 0 32 36"
+                  aria-hidden="true"
+                >
+                  <path d="M5 4.5L27 18L5 31.5V4.5Z" />
+                </svg>
+              </button>
+              <p class="media-caption">Jungle - Come Back To Me</p>
+            </div>
+
+            <footer
+              class="poster-footer next-footer"
+              aria-label="Tour years and logo"
+            >
+              <img src="./26.svg" alt="2026" class="num-26" />
+              <img src="./logo.svg" alt="JL Monogram" class="jl-logo" />
+              <img src="./27.svg" alt="2027" class="num-27" />
+            </footer>
+          </section>
+
+          <section
+            class="next-screen screen"
+            id="fourth"
+            aria-label="Jungle - Where Are You Now?"
+          >
+            <div class="screen-border" aria-hidden="true"></div>
+
+            <nav class="screen-nav" aria-label="Tour navigation">
+              <span>JUNGLE</span>
+              <span>SUNSHINE</span>
+              <span>WORLD</span>
+              <span>TOUR</span>
+            </nav>
+
+            <div class="media-group">
+              <button
+                class="media-placeholder"
+                type="button"
+                data-video-id="fkmFWfM9sjQ"
+                aria-label="Play Jungle - Where Are You Now?"
+              >
+                <img
+                  class="youtube-thumbnail"
+                  src="https://i.ytimg.com/vi/fkmFWfM9sjQ/maxresdefault.jpg"
+                  alt="Jungle - Where Are You Now? official video thumbnail"
+                  loading="lazy"
+                />
+                <svg
+                  class="youtube-play"
+                  viewBox="0 0 32 36"
+                  aria-hidden="true"
+                >
+                  <path d="M5 4.5L27 18L5 31.5V4.5Z" />
+                </svg>
+              </button>
+              <p class="media-caption">Jungle - Where Are You Now?</p>
+            </div>
+
+            <footer
+              class="poster-footer next-footer"
+              aria-label="Tour years and logo"
+            >
+              <img src="./26.svg" alt="2026" class="num-26" />
+              <img src="./logo.svg" alt="JL Monogram" class="jl-logo" />
+              <img src="./27.svg" alt="2027" class="num-27" />
+            </footer>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div class="dot-cursor" id="dot-cursor" aria-hidden="true"></div>
   </body>
 </html>
