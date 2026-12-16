@@ -30,8 +30,7 @@ canvas,
 picture,
 iframe,
 video,
-audio,
-svg {
+audio {
   max-width: 100%;
   display: block;
 }
