@@ -29,8 +29,6 @@ let animationFrame = 0;
 let lastAnimationTime = null;
 let pageScrollInProgress = false;
 let pageScrollTarget = null;
-let wheelGestureLocked = false;
-let wheelIdleTimer = 0;
 let pageScrollEndTimer = 0;
 
 function paintTrack(warp = 0, direction = 0) {
@@ -172,14 +170,6 @@ function finishPageScroll() {
   window.clearTimeout(pageScrollEndTimer);
 }
 
-function markWheelActivity() {
-  wheelGestureLocked = true;
-  window.clearTimeout(wheelIdleTimer);
-  wheelIdleTimer = window.setTimeout(() => {
-    wheelGestureLocked = false;
-  }, 120);
-}
-
 function handleWheel(event) {
   if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
     return;
@@ -192,15 +182,9 @@ function handleWheel(event) {
     introScrollDistance + viewport.offsetHeight * INTRO_TRANSITION_SCREENS;
   const maxScrollOffset = stage.offsetHeight - viewport.offsetHeight;
   if (
-    scrollOffset < introScrollDistance - 1 ||
+    scrollOffset < pageScrollStart - 1 ||
     scrollOffset > maxScrollOffset + 1
   ) {
-    return;
-  }
-
-  if (wheelGestureLocked) {
-    event.preventDefault();
-    markWheelActivity();
     return;
   }
 
@@ -230,7 +214,6 @@ function handleWheel(event) {
   }
 
   event.preventDefault();
-  markWheelActivity();
   pageScrollInProgress = true;
   pageScrollTarget = nextStop;
   window.clearTimeout(pageScrollEndTimer);
